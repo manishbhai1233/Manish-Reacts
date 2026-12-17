@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANISH REACTS – Creator Bio &amp; Channel Merch Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Orbitron:wght@600;700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#151515',
+            crimson: '#FF003C',
+            crimsonDeep: '#650015',
+            crimsonDark: '#990024'
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            tech: ['Rajdhani', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    html, body {
+      background-color: #050505;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #FF003C; border-radius: 4px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      body { cursor: none; }
+      a, button, select, [role="button"] { cursor: none; }
+      .custom-cursor-dot {
+        position: fixed;
+        top: 0; left: 0;
+        width: 8px; height: 8px;
+        background: #FF003C;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 12px #FF003C;
+      }
+      .custom-cursor-ring {
+        position: fixed;
+        top: 0; left: 0;
+        width: 34px; height: 34px;
+        border: 1.5px solid rgba(255, 0, 60, 0.7);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: width 0.18s ease, height 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+      .custom-cursor-ring.hovered {
+        width: 52px; height: 52px;
+        border-color: #FFFFFF;
+        background: rgba(255, 0, 60, 0.12);
+      }
+    }
+
+    .glass-panel {
+      background: rgba(17, 17, 17, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 0, 60, 0.24);
+    }
+
+    .glass-nav {
+      background: rgba(5, 5, 5, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 0, 60, 0.22);
+    }
+
+    .neon-btn {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .neon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(255, 0, 60, 0.65);
+    }
+
+    .mascot-glow {
+      filter: drop-shadow(0 0 26px rgba(255, 0, 60, 0.55)) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.9));
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased">
+  <div id="root"></div>
+
+  <script data-stitch-original-script="baaedbd995ce480e===../../uploads/red-accented-anime-creator-avatar-3dc788.png|||d1e1c15047b04941===../../images/thumb_anime_battle.jpg|||2343efd3e17a5be3===../../images/thumb_comedy_studio.jpg|||dbb42b997a97278b===../../images/thumb_trailer_hype.jpg|||351e3e93331d39c8===../../uploads/screenshot-2026-12-17-080157-d59733.png|||37f55133b9ab938a===../../uploads/screenshot-2026-12-17-080220-518de2.png|||3c904744fcc84917===../../uploads/screenshot-2026-12-17-080236-ba4a31.png|||2e84c46a58b056c0===../../uploads/screenshot-2026-12-17-080253-bffd5f.png">
+    (() => {
+      'use strict';
+
+      const h = React.createElement;
+      const { useState, useEffect, useRef } = React;
+
+      const CHANNEL_CONFIG = {
+        channelUrl: 'https://www.youtube.com/@ManishReacts4918',
+        videosUrl: 'https://www.youtube.com/@ManishReacts4918/videos',
+        shortsUrl: 'https://www.youtube.com/@ManishReacts4918/shorts',
+        subscribeUrl: 'https://www.youtube.com/@ManishReacts4918?sub_confirmation=1',
+        mascotSrc: 'https://lh3.googleusercontent.com/aida/ALJJyrBip4KAL6ZCFayjt8ycZdkZ7TgPaJB3sBGEj_3bhloOvRzTI0iFMw43J6ReqYPbl4gufUgFkCgpnh6cM6oFUa6m1ys-XxgwnLBHDVS4s9vGvNkIawjU7wrCn_rJC5frfYH3ft_ol4wW8Je8qdBFNq3C0cBmN_YP5rBd-ZDje7qaY8n26Bev-jFhLhSloMmgeXdsyXwXY80jKeem2SaN5Ofh4zNKRf9FpktEnfYw4MBWb7_TrvmJwGw7zFpW'
+      };
+
+      const VIDEOS_DATA = [
+        {
+          id: 'vid_1',
+          tab: 'latest',
+          title: 'INSANE ANIME FIGHT REACTION! My Jaw Dropped!',
+          category: 'Anime Reactions',
+          duration: '14:28',
+          youtubeId: '',
+          thumbnail: 'https://lh3.googleusercontent.com/aida/ALJJyrDwEU6Q5Pjkfscf9Qgaz_l6goOR4V1YPWqCtoO8KQLBRYzWnmPgnHPwBae0-KUn1T2m3VztDiAUecZCeLEoONofl56uZxJtV2rxncV9aziUBLMqC2e4_JK0pOrRBau5OF2ILL7sXPAhGVxS8HXFd2fTiFK3jKdXO7v3mk1BUh2o8GvmyGyggHIxZ1_4GPMwmF9VJD7NkwpQ2U5FUljMuhk3TRDSGChm-slJSomSC8Yxabv_bhsBwjKj61_E4yE',
+          youtubeUrl: 'https://www.youtube.com/@ManishReacts4918/videos',
+          description: 'Breaking down the wildest animation sequence of the season with non-stop hype and frame-by-frame commentary.'
+        },
+        {
+          id: 'vid_2',
+          tab: 'popular',
+          title: 'TRY NOT TO LAUGH: Funniest Moments & Commentary',
+          category: 'Funny Moments',
+          duration: '11:42',
+          youtubeId: '',
+          thumbnail: 'https://lh3.googleusercontent.com/aida/ALJJyrCZrfjyPElXFE6tSi09AaINPRIoVdnDnLUesMeI6SCQGpWN7JPsJtfNPGFedL9c93pfmQ31JxjVUz1Hpa83Qhy-3We4ob8ZUYnPcYX1VysfZBg-UScU4Qijy-nd1l8JJZx8u5pQDb1smoLmXsWWUPmqeaza2pKx6WeUZfSwGNTxWjlTdrfR4lW0Ak6buWAXEdoILKSUWASWOfjvE5yctXwuSRBvSN3RddD6JFt038AvctaOUWYnBfeayOl5rTeP',
+          youtubeUrl: 'https://www.youtube.com/@ManishReacts4918/videos',
+          description: 'High-energy comedy reaction session in the MR studio—zero filter, pure entertainment.'
+        },
+        {
+          id: 'vid_3',
+          tab: 'shorts',
+          title: 'NEW TRAILER BREAKDOWN & LIVE HYPE REACTION',
+          category: 'YouTube Shorts',
+          duration: '00:58',
+          youtubeId: '',
+          thumbnail: 'https://lh3.googleusercontent.com/aida/ALJJyrD_0idg34MLIJH7pnZ7O02GxxxQVd8vJ9xNHokoXkeFOBq8H4XQRMDNf6-ok2sXcWij_BFxsxdr9oIZAzTjLdRCzmDJW5mxUYU4E5jnbKI5_TZwfaFIMDCcxVIXQi6HmcIEzGXKeC0gYe8HArRy5pKT9ZnG8QKW5xl2Rm1Xebf6Do7hdcoi3_L47yOQdWp_8yIgfs-kUZLb6CfjJ3WU99LGoDF0FuJh0iTdDMduIy4QXC2qajEcdI5K2awPIYo',
+          youtubeUrl: 'https://www.youtube.com/@ManishReacts4918/shorts',
+          description: 'First-watch live reaction, hidden details, and theories in under a minute.'
+        }
+      ];
+
+      const SOCIAL_LINKS = [
+        { name: 'YouTube', handle: '@ManishReacts4918', desc: 'Official channel for anime reactions, comedy & shorts.', url: 'https://www.youtube.com/@ManishReacts4918', official: true },
+        { name: 'YouTube Videos', handle: 'All Uploads', desc: 'Watch full-length reactions and commentary episodes.', url: 'https://www.youtube.com/@ManishReacts4918/videos', official: true },
+        { name: 'YouTube Shorts', handle: 'Quick Clips', desc: 'Fast-paced reaction highlights under 60 seconds.', url: 'https://www.youtube.com/@ManishReacts4918/shorts', official: true }
+      ];
+
+      // Editable Amazon Creator Picks — update name, price, image, and description when ready:
+      const CREATOR_PICKS = [
+        {
+          id: 'pick_01',
+          badge: 'Pick #01',
+          name: 'Sharingan Pendant Necklaces & Akatsuki Keychain Set',
+          price: 'Check Amazon',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrD7E1hy3ZNcCwe02zEQqSyBoLxurTmRoEzrRyPNAULkhJbm5xQBCVp0KoTLIHJ823hr_vit_wqAUp7MpvBRzIzW_xB_vIBGH4cDXE83KFefi8aJ1qZdDOLVnYBOs6oA1w_jI-KEgp7m8nqXs5EzW9uO1lHkTangi9a_2u2a47cB64qA4Ff2EBUIzr3jixvhzOE0vvRJCpA80gL5BUmkMNg1GJ63b7swy2MH31cy-OEmM_kLIRZL6d5AIZL-',
+          description: 'Anime-inspired Sharingan & Mangekyo pendant necklaces with a bonus Akatsuki cloud keychain.',
+          amazonUrl: 'https://link.amazon/B0gVmkBtr'
+        },
+        {
+          id: 'pick_02',
+          badge: 'Pick #02',
+          name: 'BACKBENCHER Crimson Anime Backpack',
+          price: 'Check Amazon',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAHECzrnyeoFDrYEgXO1BPvrwSrKLomERrFb30naam3BEYr0L6Uv2tU9PdMXGr_PXL-HRz15ILEi5LyncJ7isLfveXJXtUUbwkUYBgQbe_mRM04XE5RMmNE7keQSG0PKZB9XN-b2LR6arUPOvLhghasd73djUCDifsSxWEMjG13sS6t7K5bQrpOPSkzH5fmi-2uyahjQqygotcl7dgZqmZc_SrV8-T-_4M9p9BO1rfIbXmZAUP3zZ3bKOas',
+          description: 'Black and crimson anime graphic backpack featuring BACKBENCHER front styling.',
+          amazonUrl: 'https://link.amazon/B09iVEZth'
+        },
+        {
+          id: 'pick_03',
+          badge: 'Pick #03',
+          name: 'BAGBROS Death Note L Anime Backpack',
+          price: 'Check Amazon',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBFuo_czV-ZgX0ZAERTIX2pYv7XwN1oL-sGwXPspvD87bK9zXpw52QP6v69w7pH5xPUjr9s_b6w2_8q6YUc3U649RH2DmgSrRIQFVFBO7DzZaxWnConUNZjxMTBJsKbCUaDXrd1kn4aKHvKaTbqSwhhEYHwr3HbEDjFpoqimXUNm-AjfGgvRpzdj7O4S1y-xZvmGC3LYmwGotHEDou72Lho-o3mwcv30-brMK5mghstjLleoIC-mFkpxBQ',
+          description: 'Black BAGBROS backpack featuring monochrome Death Note L artwork on the front pocket.',
+          amazonUrl: 'https://link.amazon/B03aFWPgQ'
+        },
+        {
+          id: 'pick_04',
+          badge: 'Pick #04',
+          name: 'GO24 Naruto Shippuden Sasuke Water Bottle',
+          price: 'Check Amazon',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrC2-SXrARv3vdF4JSvceCV49EVOmCVDSCzI3hSCnyMuZ6FTb3dH9ZSVIpQTRy-yPCGy5Yw4IDq274ksMpqIRvomfquO8jtaqQJDFWwB4kkkGBCqB6N170WPGzne-jCWuCbuYn7rjIytjUz64uvSjaC_lTbqiYmk-h0dSdNctQx9cUHef0qmoTK93uB0htAlNT2bqFhZcbDIVsnVIUdozSVWhmB72YY5kK7Sa_M5kjoc40hDaPo864Q2E6Ll',
+          description: 'GO24 x Naruto Shippuden purple Sasuke Uchiha Susanoo insulated bottle with themed box.',
+          amazonUrl: 'https://link.amazon/B0046P5Mh'
+        }
+      ];
+
+      function CreatorPickCard({ item }) {
+        const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0 });
+        const onMove = (e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          setCardTilt({ rx: -y * 8, ry: x * 10 });
+        };
+        return h('article', {
+          onMouseMove: onMove,
+          onMouseLeave: () => setCardTilt({ rx: 0, ry: 0 }),
+          style: {
+            transform: `perspective(900px) rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg)`,
+            transition: 'transform 0.16s ease-out'
+          },
+          className: 'glass-panel rounded-2xl overflow-hidden flex flex-col group hover:border-crimson transition-colors duration-300'
+        },
+          h('div', { className: 'relative aspect-[4/3] bg-white flex flex-col items-center justify-center p-3 overflow-hidden border-b border-white/10' },
+            item.image
+              ? h('img', { src: item.image, alt: item.name, className: 'w-full h-full object-contain group-hover:scale-105 transition-transform duration-500' })
+              : h('div', { className: 'flex flex-col items-center justify-center gap-2 text-center' },
+                  h('div', { className: 'w-14 h-14 rounded-xl bg-crimson/15 border border-crimson/40 flex items-center justify-center group-hover:scale-110 transition-transform' },
+                    h(MRCrownLogo, { size: 32 })
+                  ),
+                  h('span', { className: 'font-tech text-[11px] uppercase tracking-[0.22em] text-gray-400' }, 'Image Pending Update')
+                ),
+            h('span', { className: 'absolute top-3 left-3 bg-crimson text-white font-tech text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded' }, item.badge),
+            h('span', { className: 'absolute bottom-3 right-3 bg-obsidian/90 text-gray-200 font-tech text-xs font-bold px-2.5 py-1 rounded border border-white/10' }, item.price)
+          ),
+          h('div', { className: 'p-5 flex flex-col flex-1 justify-between gap-4' },
+            h('div', null,
+              h('h3', { className: 'font-display text-base font-bold text-white group-hover:text-crimson transition-colors' }, item.name),
+              h('p', { className: 'text-xs text-gray-400 mt-2 leading-relaxed' }, item.description),
+              h('div', { className: 'font-mono text-[11px] text-gray-500 mt-2 truncate' }, item.amazonUrl)
+            ),
+            h('a', {
+              href: item.amazonUrl,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              className: 'w-full text-center bg-crimson text-white font-display text-xs font-bold tracking-widest uppercase py-3 rounded neon-btn inline-block'
+            }, 'View on Amazon ↗')
+          )
+        );
+      }
+
+      function MRCrownLogo({ size = 40 }) {
+        return h('svg', {
+          width: size, height: size, viewBox: '0 0 64 64', fill: 'none',
+          xmlns: 'http://www.w3.org/2000/svg', className: 'shrink-0'
+        },
+          h('path', { d: 'M18 22L21 10L29 17L32 8L35 17L43 10L46 22H18Z', fill: '#FF003C' }),
+          h('rect', { x: 18, y: 24, width: 28, height: 3, rx: 1, fill: '#FF003C' }),
+          h('path', { d: 'M12 52V31H18L24 41L30 31H35V52H29.5V40L24 49L18.5 40V52H12Z', fill: '#FFFFFF' }),
+          h('path', { d: 'M37 52V31H46.5C51 31 54 33.5 54 37.5C54 40.5 52 42.7 49 43.5L54.5 52H48L43.2 44H42.5V52H37ZM42.5 39.5H46C47.8 39.5 48.8 38.7 48.8 37.5C48.8 36.2 47.8 35.4 46 35.4H42.5V39.5Z', fill: '#FF003C' })
+        );
+      }
+
+      function ThreeUniverseCanvas() {
+        const mountRef = useRef(null);
+        useEffect(() => {
+          const container = mountRef.current;
+          if (!container || typeof THREE === 'undefined') return;
+          let renderer, scene, camera, animId;
+          try {
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'default' });
+          } catch (_) { return; }
+
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          container.appendChild(renderer.domElement);
+
+          scene = new THREE.Scene();
+          camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+          camera.position.set(0, 0, 14);
+
+          const pCount = 200;
+          const pGeo = new THREE.BufferGeometry();
+          const pPos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 34;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 24;
+            pPos[i * 3 + 2] = (Math.random() - 0.5) * 18;
+          }
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+          const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xff003c, size: 0.11, transparent: true, opacity: 0.7 }));
+          scene.add(particles);
+
+          const mouse = { x: 0, y: 0 };
+          const onMouseMove = (e) => {
+            mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
+          };
+          const onResize = () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          };
+          window.addEventListener('mousemove', onMouseMove, { passive: true });
+          window.addEventListener('resize', onResize);
+
+          const clock = new THREE.Clock();
+          const animate = () => {
+            animId = requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+            camera.position.x += (mouse.x * 0.75 - camera.position.x) * 0.04;
+            camera.position.y += (-mouse.y * 0.45 - camera.position.y) * 0.04;
+            particles.rotation.y = t * 0.025;
+            renderer.render(scene, camera);
+          };
+          animate();
+
+          return () => {
+            cancelAnimationFrame(animId);
+            window.removeEventListener('mousemove', onMouseMove);
+            window.removeEventListener('resize', onResize);
+            if (renderer.domElement && renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
+            renderer.dispose();
+          };
+        }, []);
+        return h('div', { ref: mountRef, className: 'fixed inset-0 z-0 pointer-events-none', 'aria-hidden': 'true' });
+      }
+
+      function CustomCursor() {
+        const dotRef = useRef(null);
+        const ringRef = useRef(null);
+        useEffect(() => {
+          const dot = dotRef.current, ring = ringRef.current;
+          if (!dot || !ring) return;
+          const move = (e) => {
+            dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+            ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+          };
+          const over = (e) => {
+            if (e.target.closest('a, button, select, [role="button"]')) ring.classList.add('hovered');
+            else ring.classList.remove('hovered');
+          };
+          window.addEventListener('mousemove', move, { passive: true });
+          window.addEventListener('mouseover', over, { passive: true });
+          return () => { window.removeEventListener('mousemove', move); window.removeEventListener('mouseover', over); };
+        }, []);
+        return h(React.Fragment, null,
+          h('div', { ref: dotRef, className: 'custom-cursor-dot hidden md:block' }),
+          h('div', { ref: ringRef, className: 'custom-cursor-ring hidden md:block' })
+        );
+      }
+
+      function App() {
+        const [videoFilter, setVideoFilter] = useState('all');
+        const [activeVideo, setActiveVideo] = useState(null);
+        const [activeNav, setActiveNav] = useState('home');
+        const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+        const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+        useEffect(() => {
+          const ids = ['home', 'videos', 'store', 'social'];
+          const onScroll = () => {
+            const y = window.scrollY + 200;
+            for (let i = ids.length - 1; i >= 0; i--) {
+              const el = document.getElementById(ids[i]);
+              if (el && el.offsetTop <= y) {
+                setActiveNav(ids[i]);
+                break;
+              }
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          return () => window.removeEventListener('scroll', onScroll);
+        }, []);
+
+        const handleMascotMove = (e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          setTilt({ rx: -y * 10, ry: x * 12 });
+        };
+
+        const filteredVideos = videoFilter === 'all'
+          ? VIDEOS_DATA
+          : VIDEOS_DATA.filter(v => v.tab === videoFilter);
+
+        const navLinks = [
+          { label: 'HOME', href: '#home', id: 'home' },
+          { label: 'VIDEOS', href: '#videos', id: 'videos', onClick: () => setVideoFilter('all') },
+          { label: 'SHORTS', href: '#videos', id: 'shorts', onClick: () => setVideoFilter('shorts') },
+          { label: 'STORE', href: '#store', id: 'store' },
+          { label: 'SOCIAL', href: '#social', id: 'social' }
+        ];
+
+        return h('div', { className: 'relative min-h-screen text-white selection:bg-crimson selection:text-white' },
+          h(CustomCursor),
+          h(ThreeUniverseCanvas),
+
+          // Navbar (Working In-Page Smooth Scroll + Direct Subscribe)
+          h('header', { className: 'fixed top-0 left-0 right-0 z-40 glass-nav' },
+            h('div', { className: 'max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between' },
+              h('a', { href: '#home', className: 'flex items-center gap-3 group' },
+                h(MRCrownLogo, { size: 42 }),
+                h('div', { className: 'flex flex-col' },
+                  h('span', { className: 'font-display text-lg font-extrabold tracking-wider text-white group-hover:text-crimson transition-colors' }, 'MANISH REACTS'),
+                  h('span', { className: 'font-tech text-[11px] tracking-[0.28em] text-gray-400 uppercase' }, '@ManishReacts4918')
+                )
+              ),
+              h('nav', { className: 'hidden md:flex items-center gap-8' },
+                navLinks.map(link =>
+                  h('a', {
+                    key: link.label,
+                    href: link.href,
+                    onClick: link.onClick,
+                    className: `font-tech text-sm font-semibold uppercase tracking-[0.18em] transition-colors ${activeNav === link.id ? 'text-crimson' : 'text-gray-300 hover:text-crimson'}`
+                  }, link.label)
+                )
+              ),
+              h('div', { className: 'flex items-center gap-3' },
+                h('a', {
+                  href: CHANNEL_CONFIG.subscribeUrl,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  className: 'hidden sm:inline-flex items-center gap-2 bg-crimson text-white font-display text-xs font-bold tracking-widest uppercase px-5 py-2.5 rounded neon-btn'
+                }, 'Subscribe'),
+                h('button', {
+                  onClick: () => setMobileMenuOpen(!mobileMenuOpen),
+                  className: 'md:hidden p-2 rounded border border-white/15 text-white hover:border-crimson',
+                  'aria-label': 'Toggle menu'
+                }, mobileMenuOpen ? '✕' : '☰')
+              )
+            ),
+            mobileMenuOpen && h('div', { className: 'md:hidden bg-obsidian/95 border-t border-crimson/25 px-6 py-5 flex flex-col gap-4' },
+              navLinks.map(link =>
+                h('a', {
+                  key: link.label,
+                  href: link.href,
+                  onClick: () => { if (link.onClick) link.onClick(); setMobileMenuOpen(false); },
+                  className: 'font-tech text-base uppercase tracking-widest text-gray-200 hover:text-crimson'
+                }, link.label)
+              ),
+              h('a', {
+                href: CHANNEL_CONFIG.subscribeUrl,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                className: 'bg-crimson text-white font-display text-xs font-bold tracking-widest uppercase px-5 py-3 rounded text-center'
+              }, 'Subscribe on YouTube')
+            )
+          ),
+
+          h('main', { className: 'relative z-10 pt-28 pb-24' },
+            h('div', { className: 'max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-20' },
+
+              // HOME / CREATOR BIO SECTION
+              h('section', {
+                id: 'home',
+                onMouseMove: handleMascotMove,
+                onMouseLeave: () => setTilt({ rx: 0, ry: 0 }),
+                className: 'glass-panel rounded-3xl p-8 sm:p-12 border-crimson/35 relative overflow-hidden'
+              },
+                h('div', { className: 'grid grid-cols-1 lg:grid-cols-12 gap-10 items-center' },
+                  h('div', { className: 'lg:col-span-5 flex justify-center' },
+                    h('div', {
+                      className: 'relative flex items-center justify-center',
+                      style: {
+                        transform: `perspective(950px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                        transition: 'transform 0.15s ease-out'
+                      }
+                    },
+                      h('div', { className: 'absolute w-64 h-64 rounded-full bg-crimson/25 blur-3xl pointer-events-none' }),
+                      h('img', {
+                        src: CHANNEL_CONFIG.mascotSrc,
+                        alt: 'Manish Reacts Official Anime Mascot',
+                        className: 'w-64 sm:w-72 h-auto object-contain mascot-glow relative z-10'
+                      })
+                    )
+                  ),
+                  h('div', { className: 'lg:col-span-7 flex flex-col gap-5' },
+                    h('span', { className: 'font-tech text-xs font-bold tracking-[0.28em] uppercase text-crimson' }, 'Welcome To My Universe'),
+                    h('h1', { className: 'font-display text-3xl sm:text-5xl font-black tracking-tight text-white' },
+                      'MEET ',
+                      h('span', { className: 'text-crimson' }, 'MANISH REACTS')
+                    ),
+                    h('p', { className: 'text-gray-300 text-base leading-relaxed' },
+                      'Built around raw anime hype, unfiltered comedy, and high-energy entertainment, MANISH REACTS (@ManishReacts4918) turns every first-time watch into a shared community event. From intense battle breakdowns to quick-fire YouTube Shorts, the MR Crown stands for unlimited energy.'
+                    ),
+                    h('div', { className: 'grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1' },
+                      h('div', { className: 'bg-obsidian/70 border border-white/10 rounded-xl p-4' },
+                        h('div', { className: 'font-tech text-xs uppercase tracking-widest text-gray-400' }, 'Primary Focus'),
+                        h('div', { className: 'font-display text-sm font-bold text-white mt-1' }, 'Anime Reactions')
+                      ),
+                      h('a', {
+                        href: CHANNEL_CONFIG.channelUrl,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        className: 'bg-obsidian/70 border border-crimson/40 hover:border-crimson rounded-xl p-4 transition-colors block'
+                      },
+                        h('div', { className: 'font-tech text-xs uppercase tracking-widest text-crimson' }, 'YouTube Channel ↗'),
+                        h('div', { className: 'font-display text-sm font-bold text-white mt-1' }, '@ManishReacts4918')
+                      ),
+                      h('div', { className: 'bg-obsidian/70 border border-white/10 rounded-xl p-4' },
+                        h('div', { className: 'font-tech text-xs uppercase tracking-widest text-gray-400' }, 'Brand Motto'),
+                        h('div', { className: 'font-display text-sm font-bold text-white mt-1' }, 'Unlimited Energy')
+                      )
+                    ),
+                    h('div', { className: 'flex flex-wrap gap-3 pt-2' },
+                      h('a', {
+                        href: CHANNEL_CONFIG.channelUrl,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        className: 'bg-crimson text-white font-display text-xs font-bold tracking-widest uppercase px-6 py-3.5 rounded neon-btn inline-flex items-center gap-2'
+                      }, 'Open on YouTube ↗'),
+                      h('a', {
+                        href: '#videos',
+                        className: 'glass-panel text-white hover:border-crimson font-display text-xs font-bold tracking-widest uppercase px-5 py-3.5 rounded transition-colors'
+                      }, 'Explore Videos ↓'),
+                      h('a', {
+                        href: '#social',
+                        className: 'glass-panel text-white hover:border-crimson font-display text-xs font-bold tracking-widest uppercase px-5 py-3.5 rounded transition-colors'
+                      }, 'Social & Channel ↓')
+                    )
+                  )
+                )
+              ),
+
+              // RESTORED VIDEOS & SHORTS SECTION
+              h('section', { id: 'videos', className: 'flex flex-col gap-8' },
+                h('div', { className: 'flex flex-col md:flex-row md:items-end justify-between gap-4' },
+                  h('div', null,
+                    h('span', { className: 'font-tech text-xs font-bold tracking-[0.28em] uppercase text-crimson' }, '@ManishReacts4918'),
+                    h('h2', { className: 'font-display text-3xl sm:text-5xl font-black tracking-tight mt-2' }, 'ENTER THE REACTION ZONE.')
+                  ),
+                  h('div', { className: 'flex flex-wrap md:flex-nowrap gap-2 shrink-0' },
+                    [
+                      { id: 'all', label: 'All' },
+                      { id: 'latest', label: 'Latest Uploads' },
+                      { id: 'popular', label: 'Popular Videos' },
+                      { id: 'shorts', label: 'YouTube Shorts' }
+                    ].map(tab =>
+                      h('button', {
+                        key: tab.id,
+                        onClick: () => setVideoFilter(tab.id),
+                        className: `px-3.5 py-2 rounded font-tech text-xs font-bold uppercase tracking-widest border whitespace-nowrap transition-colors ${videoFilter === tab.id ? 'bg-crimson border-crimson text-white' : 'glass-panel border-white/10 text-gray-300 hover:border-crimson'}`
+                      }, tab.label)
+                    )
+                  )
+                ),
+
+                h('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-7' },
+                  filteredVideos.map(video =>
+                    h('article', {
+                      key: video.id,
+                      className: 'glass-panel rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1.5 transition-transform duration-300'
+                    },
+                      h('div', {
+                        onClick: () => setActiveVideo(video),
+                        role: 'button',
+                        tabIndex: 0,
+                        className: 'relative aspect-video overflow-hidden bg-charcoal'
+                      },
+                        h('img', {
+                          src: video.thumbnail,
+                          alt: video.title,
+                          loading: 'lazy',
+                          className: 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+                        }),
+                        h('div', { className: 'absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent flex items-center justify-center' },
+                          h('div', { className: 'w-14 h-14 rounded-full bg-crimson/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform' },
+                            h('span', { className: 'text-white text-lg ml-0.5' }, '▶')
+                          )
+                        ),
+                        h('span', { className: 'absolute bottom-2.5 right-2.5 bg-obsidian/85 text-white font-tech text-xs font-bold px-2 py-0.5 rounded' }, video.duration),
+                        h('span', { className: 'absolute top-2.5 left-2.5 bg-crimson/90 text-white font-tech text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded' }, video.category)
+                      ),
+                      h('div', { className: 'p-5 flex flex-col flex-1 justify-between gap-4' },
+                        h('div', null,
+                          h('h3', { className: 'font-tech text-lg font-bold text-white leading-snug group-hover:text-crimson transition-colors' }, video.title),
+                          h('p', { className: 'text-xs text-gray-400 mt-2 leading-relaxed' }, video.description)
+                        ),
+                        h('a', {
+                          href: video.youtubeUrl,
+                          target: '_blank',
+                          rel: 'noopener noreferrer',
+                          className: 'w-full text-center bg-white/5 hover:bg-crimson border border-white/10 hover:border-crimson text-white font-display text-xs font-bold tracking-widest uppercase py-3 rounded transition-colors'
+                        }, 'Watch on YouTube ↗')
+                      )
+                    )
+                  )
+                )
+              ),
+
+              // MR STORE – CREATOR PICKS (Amazon Curated Gear)
+              h('section', { id: 'store', className: 'flex flex-col gap-8' },
+                h('div', { className: 'flex flex-col md:flex-row md:items-end justify-between gap-4' },
+                  h('div', null,
+                    h('span', { className: 'font-tech text-xs font-bold tracking-[0.28em] uppercase text-crimson' }, 'Curated Amazon Gear'),
+                    h('h2', { className: 'font-display text-3xl sm:text-5xl font-black tracking-tight mt-2' }, 'MR STORE – CREATOR PICKS')
+                  ),
+                  h('span', { className: 'font-tech text-xs uppercase tracking-widest text-gray-400 border border-white/10 rounded-full px-4 py-1.5 self-start md:self-auto' }, '4 Verified Links')
+                ),
+
+                h('div', { className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6' },
+                  CREATOR_PICKS.map(item => h(CreatorPickCard, { key: item.id, item }))
+                ),
+
+                h('div', { className: 'glass-panel rounded-xl px-5 py-3.5 text-xs text-gray-400 flex items-center gap-3 border-white/10' },
+                  h('span', { className: 'font-tech font-bold uppercase tracking-widest text-crimson shrink-0' }, 'Affiliate Disclosure'),
+                  h('span', null, 'Links in MR STORE – CREATOR PICKS may be Amazon affiliate links. Purchasing through these links may earn a small commission at no extra cost to you.')
+                )
+              ),
+
+              // RESTORED SOCIAL & OFFICIAL YOUTUBE CHANNEL SECTION
+              h('section', { id: 'social', className: 'flex flex-col gap-8' },
+                h('div', { className: 'glass-panel rounded-3xl p-8 sm:p-10 border-crimson/40 relative overflow-hidden' },
+                  h('div', { className: 'flex flex-col lg:flex-row lg:items-center justify-between gap-8' },
+                    h('div', { className: 'flex items-start sm:items-center gap-5' },
+                      h('div', { className: 'w-16 h-16 rounded-2xl bg-crimson/15 border border-crimson/40 flex items-center justify-center shrink-0' },
+                        h(MRCrownLogo, { size: 42 })
+                      ),
+                      h('div', null,
+                        h('span', { className: 'font-tech text-xs font-bold tracking-[0.28em] uppercase text-crimson' }, 'Official YouTube Channel'),
+                        h('h2', { className: 'font-display text-2xl sm:text-3xl font-black tracking-tight text-white mt-1' }, 'MANISH REACTS (@ManishReacts4918)'),
+                        h('p', { className: 'text-xs sm:text-sm text-gray-400 mt-1' }, 'https://www.youtube.com/@ManishReacts4918 — Anime Reactions, Comedy & Shorts')
+                      )
+                    ),
+                    h('div', { className: 'flex flex-wrap gap-3' },
+                      h('a', {
+                        href: CHANNEL_CONFIG.channelUrl,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        className: 'bg-crimson text-white font-display text-xs font-bold tracking-widest uppercase px-6 py-3.5 rounded neon-btn inline-flex items-center gap-2'
+                      }, 'Open Channel ↗'),
+                      h('a', {
+                        href: CHANNEL_CONFIG.subscribeUrl,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        className: 'glass-panel border-crimson/50 text-crimson hover:bg-crimson hover:text-white font-display text-xs font-bold tracking-widest uppercase px-5 py-3.5 rounded transition-colors'
+                      }, 'Subscribe ↗')
+                    )
+                  )
+                ),
+
+                h('div', { className: 'grid grid-cols-1 md:grid-cols-3 gap-6' },
+                  SOCIAL_LINKS.map(soc =>
+                    h('a', {
+                      key: soc.name,
+                      href: soc.url,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      className: 'glass-panel rounded-xl p-6 flex flex-col justify-between gap-4 hover:border-crimson hover:-translate-y-1 transition-all'
+                    },
+                      h('div', null,
+                        h('div', { className: 'flex items-center justify-between' },
+                          h('span', { className: 'font-display text-lg font-bold text-white' }, soc.name),
+                          h('span', { className: 'text-[11px] font-tech uppercase px-2 py-0.5 rounded bg-crimson/20 text-crimson' }, 'Direct Link')
+                        ),
+                        h('div', { className: 'font-tech text-sm text-crimson mt-1' }, soc.handle),
+                        h('p', { className: 'text-xs text-gray-400 mt-2 leading-relaxed' }, soc.desc)
+                      ),
+                      h('span', { className: 'font-tech text-xs font-bold uppercase tracking-widest text-white' }, 'Open on YouTube ↗')
+                    )
+                  )
+                )
+              )
+            )
+          ),
+
+          // Footer (Working In-Page Links + Direct Subscribe)
+          h('footer', { className: 'relative z-10 border-t border-white/10 bg-obsidian/90 py-14' },
+            h('div', { className: 'max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-8' },
+              h('div', { className: 'flex items-center gap-3' },
+                h(MRCrownLogo, { size: 40 }),
+                h('div', null,
+                  h('div', { className: 'font-display text-base font-bold tracking-wider' }, 'MANISH REACTS'),
+                  h('div', { className: 'font-tech text-xs tracking-[0.22em] uppercase text-crimson' }, 'ENTERTAINMENT NEVER ENDS.')
+                )
+              ),
+              h('div', { className: 'flex flex-wrap items-center justify-center gap-5' },
+                navLinks.map(l =>
+                  h('a', {
+                    key: l.label,
+                    href: l.href,
+                    onClick: l.onClick,
+                    className: 'font-tech text-xs font-semibold uppercase tracking-widest text-gray-400 hover:text-crimson transition-colors'
+                  }, l.label)
+                ),
+                h('a', {
+                  href: CHANNEL_CONFIG.subscribeUrl,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  className: 'bg-crimson text-white font-display text-[11px] font-bold tracking-widest uppercase px-4 py-2 rounded neon-btn'
+                }, 'Subscribe')
+              ),
+              h('div', { className: 'text-xs text-gray-500' }, `© ${new Date().getFullYear()} MANISH REACTS. All rights reserved.`)
+            )
+          ),
+
+          // Video Preview Modal
+          activeVideo && h('div', {
+            className: 'fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-md flex items-center justify-center p-4',
+            onClick: () => setActiveVideo(null)
+          },
+            h('div', {
+              className: 'glass-panel rounded-2xl max-w-2xl w-full overflow-hidden',
+              onClick: (e) => e.stopPropagation()
+            },
+              h('div', { className: 'relative aspect-video bg-black' },
+                activeVideo.youtubeId
+                  ? h('iframe', {
+                      className: 'w-full h-full',
+                      src: `https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1`,
+                      title: activeVideo.title,
+                      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+                      allowFullScreen: true
+                    })
+                  : h(React.Fragment, null,
+                      h('img', { src: activeVideo.thumbnail, alt: activeVideo.title, className: 'w-full h-full object-cover opacity-80' }),
+                      h('div', { className: 'absolute inset-0 flex flex-col items-center justify-center gap-3 bg-obsidian/45 p-6 text-center' },
+                        h('span', { className: 'font-tech text-xs uppercase tracking-widest text-crimson font-bold' }, activeVideo.category),
+                        h('h3', { className: 'font-display text-xl sm:text-2xl font-bold text-white' }, activeVideo.title),
+                        h('a', {
+                          href: activeVideo.youtubeUrl,
+                          target: '_blank',
+                          rel: 'noopener noreferrer',
+                          className: 'bg-crimson text-white font-display text-xs font-bold tracking-widest uppercase px-6 py-3 rounded neon-btn mt-2'
+                        }, 'Open Full Video on YouTube ↗')
+                      )
+                    )
+              ),
+              h('div', { className: 'p-4 flex justify-between items-center bg-charcoal/80' },
+                h('span', { className: 'text-xs text-gray-400' }, activeVideo.description),
+                h('button', {
+                  onClick: () => setActiveVideo(null),
+                  className: 'ml-4 text-xs font-tech uppercase tracking-widest text-gray-300 hover:text-white px-3 py-1.5 border border-white/15 rounded'
+                }, 'Close')
+              )
+            )
+          )
+        );
+      }
+
+      const rootEl = document.getElementById('root');
+      if (rootEl) {
+        ReactDOM.createRoot(rootEl).render(h(App));
+      }
+    })();
+  </script>
+
+
+</body></html>
